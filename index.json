@@ -64,6 +64,37 @@
       ]
     },
     {
+      "id": "comicat",
+      "kind": "skill",
+      "name": "漫貓",
+      "version": "1.0.0",
+      "description": "让梨花在漫貓（comicat.org）的公开 RSS 里找番剧资源，给出磁力、种子链接、发布者、分类和发布时间。",
+      "author": "AimesSoft",
+      "category": "bt",
+      "notices": [
+        "梨花会联网访问 www.comicat.org 的公开 RSS。站点网页有“我不是机器人”确认页，技能不会去通过它，所以只能用 RSS：每次最多约 50 条、不能翻页，没有大小、做种数和单条详情。种子链接指向第三方 v2.uploadbt.com，技能本身不访问它。资源由第三方发布，技能只列出候选；下不下载由你决定，请遵守当地法律与版权，自动读取站点也可能不符合其使用条款。"
+      ],
+      "readme": {
+        "url": "skills/comicat/README.md",
+        "sha256": "f380463ac2cce3afa4b8692c24bc81f5706b35989a086476c93418e16d4f7346",
+        "bytes": 1325
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/comicat/SKILL.md",
+          "sha256": "ae83c9c6cf2bdde8946fef975aacdef184797b29c4eb52f026e341778c848b42",
+          "bytes": 3184
+        },
+        {
+          "path": "comicat.py",
+          "url": "skills/comicat/comicat.py",
+          "sha256": "a81f7f02b1aacbe9bab9a3c0d85e3c917e0bb6d864f7e9c207f8c464ca9254a3",
+          "bytes": 11312
+        }
+      ]
+    },
+    {
       "id": "dmhy",
       "kind": "skill",
       "name": "動漫花園",
