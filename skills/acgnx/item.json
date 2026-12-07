@@ -1,0 +1,11 @@
+{
+  "id": "acgnx",
+  "name": "末日動漫",
+  "version": "1.0.0",
+  "description": "让梨花在末日動漫（share.acgnx.se）的公开 RSS 里找番剧资源，给出磁力链接、大小、发布者、分类和时间。",
+  "author": "AimesSoft",
+  "category": "bt",
+  "notices": [
+    "梨花会联网访问 share.acgnx.se 的公开 RSS。站点网页由 Cloudflare 把守，技能不会也不能通过它，所以只能用 RSS：每次最多 50 条、不能翻页，没有 .torrent 链接、做种数和单条详情。部分网络可能需要代理才能访问。资源由第三方发布，技能只列出候选；下不下载由你决定，请遵守当地法律与版权，自动读取站点也可能不符合其使用条款。"
+  ]
+}

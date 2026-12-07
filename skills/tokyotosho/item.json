@@ -1,0 +1,12 @@
+{
+  "id": "tokyotosho",
+  "name": "Tokyo Toshokan",
+  "version": "1.0.0",
+  "description": "让梨花在 Tokyo Toshokan（tokyotosho.info）的公开 RSS 里找番剧等 BT 资源，给出磁力、种子链接、发布者和时间。",
+  "author": "AimesSoft",
+  "category": "bt",
+  "notices": [
+    "梨花会联网访问 www.tokyotosho.info 的公开 RSS。站点的网页搜索和详情页有 Cloudflare 验证，技能不会去通过它，所以只用 RSS：每次最多约 150 条、不能翻页，没有做种数；没有关键词时会混有成人类别，需要时用分类筛选。种子链接指向 nyaa.si 等第三方站点，技能本身不访问它们。",
+    "资源由第三方发布，技能只列出候选；下不下载由你决定，请遵守当地法律与版权。自动读取站点可能不符合其使用条款，请自行评估。"
+  ]
+}
