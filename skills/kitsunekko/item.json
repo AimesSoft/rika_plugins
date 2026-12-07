@@ -1,0 +1,11 @@
+{
+  "id": "kitsunekko",
+  "name": "Kitsunekko 日文字幕",
+  "version": "1.0.0",
+  "description": "让梨花在 Kitsunekko（kitsunekko.net）的日文字幕目录里找番剧的日语字幕，列出文件并把选中的一个存成新文件。",
+  "author": "AimesSoft",
+  "category": "tool",
+  "notices": [
+    "梨花会联网访问 kitsunekko.net 的公开目录页面和文件，不登录、不使用 Cookie。字幕由第三方上传，作品目录多用罗马字或英文名，收录不全，时间轴和版本不一定与你的视频对应，也可能涉及版权，自动读取可能不符合站点条款，请自行评估。该站的连接偶尔会被中途断开，脚本会自动重试。"
+  ]
+}
