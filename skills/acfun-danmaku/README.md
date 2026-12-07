@@ -20,6 +20,18 @@ NipaPlay 自带弹弹play 弹幕；这个技能用在你想看 AcFun 弹幕，�
 
 不登录，不读取你的任何 Cookie，不绕过会员或地区限制。
 
+2026-12 对照了另外两个公开接口：分页的 `new-danmaku/list`（`resourceId`、`pcursor`、`count`）和按 30 秒窗口取的
+`new-danmaku/pollByPosition`。在三个视频上三者返回的弹幕集合完全一致（例如 ac4741185 都是 577 条，
+站点自称 2308 条；番剧 aa6145679 第 1 集都是 215 条，自称 318 条），所以保留单次 `poll`。
+站点自称的总数多出的部分，匿名公开接口都不给。
+
+参考过的开源项目（只参考接口用法，没有复制任何代码）：
+
+- [dolacmeo/acfunsdk](https://github.com/dolacmeo/acfunsdk)，MIT：`new-danmaku/list` 的参数与分页方式
+- [lifegpc/bili](https://github.com/lifegpc/bili)，AGPL-3.0：仅参考接口思路（`list` 的 `pcursor` 分页）
+- [succlz123/AcFun-Client-Multiplatform](https://github.com/succlz123/AcFun-Client-Multiplatform)，未声明许可证：仅参考接口思路（`pollByPosition` 的窗口参数）
+- [tiansh/ass-danmaku](https://github.com/tiansh/ass-danmaku)，MPL-2.0：仅参考接口思路（`poll` 的用法）
+
 ## 限制
 
 - 公开接口给出的弹幕可能少于站点显示的总数，不是全部历史弹幕；两个数字都会如实报告。

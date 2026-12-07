@@ -17,10 +17,9 @@ import urllib.request
 import zlib
 from pathlib import Path
 
-HOSTS = {"pcw-api.iqiyi.com", "search.video.iqiyi.com", "cmts.iqiyi.com", "m.iqiyi.com"}
-PAGE_HOSTS = {"www.iqiyi.com", "iqiyi.com", "m.iqiyi.com"}
-USER_AGENT = ("Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) "
-              "NipaPlay-Rika-Skill/1.0 (iqiyi-danmaku; +https://github.com/AimesSoft/rika_plugins)")
+HOSTS = {"pcw-api.iqiyi.com", "pcw-api.iq.com", "search.video.iqiyi.com", "cmts.iqiyi.com"}
+PAGE_HOSTS = {"www.iqiyi.com", "iqiyi.com", "m.iqiyi.com"}  # links we accept; pages are never fetched
+USER_AGENT = "NipaPlay-Rika-Skill/1.0 (iqiyi-danmaku; +https://github.com/AimesSoft/rika_plugins)"
 MAX_BYTES = 16 * 1024 * 1024
 SEGMENT_SECONDS = 300
 MAX_SEGMENTS = 120
@@ -102,9 +101,15 @@ def pcw(path, params=None):
 
 # ---------------------------------------------------------------- targets
 
-def _page_ids(url):
-    page = fetch(url, hosts=PAGE_HOSTS).decode("utf-8", "replace")
-    return page
+def decode_page_id(ident):
+    """a_/v_ page code -> albumId/tvid through iQIYI's public decode endpoint (no page is read)."""
+    url = "https://pcw-api.iq.com/api/decode/" + ident + "?" + urllib.parse.urlencode(
+        {"platformId": 3, "modeCode": "intl", "langCode": "sg"})
+    data = api_json(url)
+    value = data.get("data")
+    if data.get("code") != "0" or not isinstance(value, int) or value <= 0:
+        raise RuntimeError("iQIYI could not decode this a_/v_ link (removed, region-limited or changed); use a tvid or albumId")
+    return value
 
 
 def parse_target(value):
@@ -127,18 +132,17 @@ def parse_target(value):
 def resolve(value):
     """Returns (album_id, tvid_or_None)."""
     kind, ident = parse_target(value)
-    if kind in ("page_a", "page_v"):
-        page = fetch(f"https://m.iqiyi.com/{kind[-1]}_{ident}.html", hosts=PAGE_HOSTS).decode("utf-8", "replace")
-        if kind == "page_v":
-            tv = re.search(r'"tvid":(\d+)', page)
-            aid = re.search(r'"aid":(\d+)', page)
-            if not tv:
-                raise RuntimeError("Could not read the tvid from the iQIYI page (removed, region-limited or changed)")
-            return (int(aid[1]) if aid else None), int(tv[1])
-        aid = re.search(r'"albumInfo":\{"qipuId":(\d+)', page)
-        if not aid:
-            raise RuntimeError("Could not read the album id from the iQIYI page (removed, region-limited or changed)")
-        return int(aid[1]), None
+    if kind == "page_a":
+        return decode_page_id(ident), None
+    if kind == "page_v":
+        tvid = decode_page_id(ident)
+        try:
+            _, info = base_info(tvid)
+            album = info.get("albumId")
+            album = int(album) if str(album or "").isdigit() and int(album) > 0 else None
+        except (RuntimeError, HttpStatus):
+            album = None
+        return album, tvid
     if kind == "tv":
         return None, ident
     if kind == "aid":

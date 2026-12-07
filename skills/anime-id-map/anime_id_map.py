@@ -51,16 +51,26 @@ class _Redirects(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def download(url, dest, timeout=60):
-    """Stream a public raw.githubusercontent.com file into dest (a new temp path)."""
+class NotModified(Exception):
+    pass
+
+
+def download(url, dest, timeout=60, etag=None, meta_out=None):
+    """Stream a public raw.githubusercontent.com file into dest (a new temp path).
+    With an etag, asks the server first; raises NotModified (HTTP 304) when the cached copy is current."""
     p = urllib.parse.urlsplit(url)
     if p.scheme != "https" or p.hostname not in HOSTS:
         raise ValueError("Expected a raw.githubusercontent.com URL")
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    headers = {"User-Agent": USER_AGENT}
+    if etag:
+        headers["If-None-Match"] = etag
+    request = urllib.request.Request(url, headers=headers)
     total = 0
     try:
         with urllib.request.build_opener(_Redirects()).open(request, timeout=timeout) as response, \
                 open(dest, "wb") as stream:
+            if meta_out is not None:
+                meta_out["etag"] = response.headers.get("ETag")
             while True:
                 chunk = response.read(1024 * 256)
                 if not chunk:
@@ -70,6 +80,8 @@ def download(url, dest, timeout=60):
                     raise ValueError("Download exceeds 64 MiB")
                 stream.write(chunk)
     except urllib.error.HTTPError as exc:
+        if exc.code == 304:
+            raise NotModified() from None
         raise RuntimeError(f"raw.githubusercontent.com returned HTTP {exc.code}") from None
     except OSError as exc:
         reason = getattr(exc, "reason", exc)
@@ -133,7 +145,9 @@ def read_meta(folder, key):
 
 
 def ensure(folder, key, max_age_hours, refresh):
-    """Return (path, info). Downloads when missing, older than max_age_hours, or refresh."""
+    """Return (path, info). Downloads when missing, older than max_age_hours, or refresh.
+    A stale copy with an ETag is revalidated first (HTTP 304 keeps it without downloading again);
+    when the network fails, a stale copy is used and says so."""
     spec = SOURCES[key]
     path = folder / spec["file"]
     meta = read_meta(folder, key)
@@ -143,17 +157,28 @@ def ensure(folder, key, max_age_hours, refresh):
                       "bytes": meta.get("bytes")}
     fd, tmp = tempfile.mkstemp(prefix=spec["file"] + ".", suffix=".part", dir=folder)
     os.close(fd)
+    got = {}
     try:
-        size = download(spec["url"], tmp)
+        size = download(spec["url"], tmp, etag=(meta or {}).get("etag") if not refresh else None, meta_out=got)
         records = VALIDATORS[key](tmp)
         os.replace(tmp, path)
-    except BaseException:
+    except NotModified:
+        os.unlink(tmp)
+        meta["fetched_at"] = now
+        _meta_path(folder, key).write_text(json.dumps(meta), "utf-8")
+        return path, {"cache": "revalidated", "fetched_at": _iso(now), "records": meta.get("records"),
+                      "bytes": meta.get("bytes")}
+    except BaseException as exc:
         try:
             os.unlink(tmp)
         except OSError:
             pass
+        if meta and isinstance(exc, (RuntimeError, OSError)):
+            return path, {"cache": "stale", "fetched_at": _iso(meta["fetched_at"]), "records": meta.get("records"),
+                          "bytes": meta.get("bytes"),
+                          "warning": f"Could not refresh ({exc}); using the older cached copy"}
         raise
-    new = {"fetched_at": now, "records": records, "bytes": size, "url": spec["url"]}
+    new = {"fetched_at": now, "records": records, "bytes": size, "url": spec["url"], "etag": got.get("etag")}
     _meta_path(folder, key).write_text(json.dumps(new), "utf-8")
     return path, {"cache": "refreshed" if meta else "downloaded", "fetched_at": _iso(now),
                   "records": records, "bytes": size}
@@ -174,9 +199,13 @@ def _values(value):
     return [] if value is None else [str(value)]
 
 
-def fribb_matches(path, key, wanted):
+def fribb_matches(path, key, wanted, tmdb_type=None):
     with open(path, "rb") as stream:
         data = json.loads(stream.read().decode("utf-8-sig"))
+    if key == "themoviedb_id" and tmdb_type:
+        # Fribb's themoviedb_id is {"tv": id} or {"movie": id}; a TV id and a movie id can be the same number
+        return [r for r in data if isinstance(r, dict) and isinstance(r.get(key), dict)
+                and wanted in _values(r[key].get(tmdb_type))]
     return [r for r in data if isinstance(r, dict) and wanted in _values(r.get(key))]
 
 
@@ -220,6 +249,8 @@ def cmd_lookup(args):
     given = [(flag, getattr(args, flag)) for flag in ID_FLAGS if getattr(args, flag) is not None]
     if len(given) != 1:
         raise ValueError("Give exactly one of --anidb --anilist --mal --kitsu --tmdb --tvdb --imdb")
+    if args.tmdb_type and given[0][0] != "tmdb":
+        raise ValueError("--tmdb-type only goes with --tmdb")
     flag, wanted = given[0]
     wanted = str(wanted).strip()
     if not re.fullmatch(r"[0-9A-Za-z_-]{1,32}", wanted):
@@ -227,13 +258,25 @@ def cmd_lookup(args):
     fribb_key, alist_attrs = ID_FLAGS[flag]
     folder = cache_dir(args.cache_dir)
     fpath, finfo = ensure(folder, "fribb", args.max_age_hours, args.refresh)
-    matches = fribb_matches(fpath, fribb_key, wanted)
+    try:
+        matches = fribb_matches(fpath, fribb_key, wanted, args.tmdb_type)
+    except ValueError:  # a damaged cached copy: download once more instead of failing
+        fpath, finfo = ensure(folder, "fribb", args.max_age_hours, True)
+        finfo["note"] = "The cached copy could not be read and was downloaded again"
+        matches = fribb_matches(fpath, fribb_key, wanted, args.tmdb_type)
     anidb_ids = {str(r["anidb_id"]) for r in matches if r.get("anidb_id") is not None}
     attr_values = {a: wanted for a in alist_attrs}
     if flag == "anidb":
         anidb_ids.add(wanted)
     apath, ainfo = ensure(folder, "anime_lists", args.max_age_hours, args.refresh)
-    entries = alist_matches(apath, anidb_ids, attr_values)
+    if flag == "tmdb" and args.tmdb_type:
+        attr_values = {"tmdbtv" if args.tmdb_type == "tv" else "tmdbid": wanted}
+    try:
+        entries = alist_matches(apath, anidb_ids, attr_values)
+    except ET.ParseError:
+        apath, ainfo = ensure(folder, "anime_lists", args.max_age_hours, True)
+        ainfo["note"] = "The cached copy could not be read and was downloaded again"
+        entries = alist_matches(apath, anidb_ids, attr_values)
     notes = []
     if not matches:
         notes.append(f"Fribb/anime-lists has no record with {fribb_key} = {wanted}.")
@@ -287,11 +330,13 @@ def main(argv=None):
         p.add_argument("--cache-dir", help="Existing folder for the cached files (default: a folder in the system "
                                            "temp directory)")
         p.add_argument("--max-age-hours", type=float, default=DEFAULT_MAX_AGE_HOURS,
-                       help="Re-download a cached file older than this (default 24; 0 always downloads)")
+                       help="Check a cached file older than this against the server (default 24; 0 always checks; an unchanged file is not downloaded again)")
 
     a = sub.add_parser("lookup", help="Find an anime by one id and show both sources' raw records")
     for flag in ID_FLAGS:
         a.add_argument("--" + flag, help=f"{flag} id")
+    a.add_argument("--tmdb-type", choices=("tv", "movie"),
+                   help="With --tmdb: only TV or only movie ids (the same number can be both)")
     a.add_argument("--refresh", action="store_true", help="Download both files again regardless of age")
     a.add_argument("--limit", type=int, default=20, help="Maximum records per source; 0 returns all (default 20)")
     common(a)

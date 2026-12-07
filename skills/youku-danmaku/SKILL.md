@@ -1,6 +1,6 @@
 ---
 name: youku-danmaku
-description: 用户想要优酷（youku）视频、动漫、国漫的弹幕时使用；把优酷播放页链接、作品页链接、vid 或 showid 解析成各集（含 vid 和时长），再把某一集的公开弹幕按分钟取全，转成 B 站格式 XML 存成新文件，之后交给 danmaku.import。
+description: 用户想要优酷（youku）视频、动漫、国漫的弹幕时使用；把优酷播放页链接、作品页链接、vid 或 showid 解析成各集（含 vid），再把某一集的公开弹幕按分钟取全，转成 B 站格式 XML 存成新文件，之后交给 danmaku.import。
 ---
 
 # 优酷弹幕
@@ -30,11 +30,11 @@ Windows 用 `python` 代替 `python3`。输出 UTF-8 JSON；出错时 stderr 是
 
 `episodes`：
 
-- `show`：`show_id`、`title`、`subtitle`、`category`、`area`、`genre`、`episode_count`（总集数）、`episode_updated`（已更新到第几集）、
-  `update_notice`、`completed`、`first_aired`、`url`。
-- `episodes[]`：`index`（集号文字）、`title`、`vid`、`duration_seconds`、`published`（北京时间）、`paid`（站点原值，1 通常表示会员或付费，不保证准确）、
+- `show`：`show_id`、`title`、`subtitle`、`category`、`episode_count`（站点的总集数，可能含花絮）、`episode_updated`（已更新到第几集）、
+  `completed`、`first_aired`、`url`。
+- `episodes[]`：`index`（集号文字）、`title`、`vid`、`duration_seconds`（目录不给每集时长，列表里为 null；只有 `requested_episode` 有，`fetch` 会另外查）、`published`（目录没有，为 null）、`kind`（正片）、`paid`（站点原值，1 通常表示会员或付费，不保证准确）、
   `state`、`url`、`platformVideoId`（交给 `danmaku.import` 的值，等于 `vid`）。
-- `platform`（固定 `youku`）、`requested_episode`、`total_episodes`、`offset`、`returned`、`truncated`、`warnings`。
+- `platform`（固定 `youku`）、`requested_episode`、`total_episodes`（正片数）、`total_extras`（预告、花絮等未列出的条数）、`offset`、`returned`、`truncated`、`warnings`。
 
 `fetch`：`path`（写好的文件绝对路径）、`format`（`bilibili_xml`）、`platform`（`youku`）、`platformVideoId`、`comments`（条数）、
 `segments`（按分钟计划的段数）、`segments_failed`（失败的分钟及原因，空数组才算取全）、`bytes`、`episode`、`xml_note`；
@@ -44,7 +44,7 @@ Windows 用 `python` 代替 `python3`。输出 UTF-8 JSON；出错时 stderr 是
 
 - 优酷每分钟只给一部分弹幕（热门时段是抽样），按分钟取全也不是完整历史；`xml_note` 如实说明。
 - 弹幕位置（顶部、底部、滚动）的对应是推测：只把 pos 1、2 当作顶部、底部，其余都是滚动。
-- 优酷网页有验证码，脚本不抓网页，所以作品和分集目录来自优酷开放平台接口，只含正片分集的编号、标题和时长；
+- 优酷网页有验证码，脚本不抓网页，所以作品和分集目录来自播放器自己的 mtop 接口（匿名令牌，与弹幕同一个域名），只列正片分集的编号、标题和 vid，没有每集时长和发布时间；
   地区或版权限制时目录可能为空，脚本如实告诉你，不代表作品不存在。
 - 会员集、受限集的弹幕能否读取以 `fetch` 结果为准；遇到验证挑战（RGV587）会如实报错，不绕过。
 - 集号以优酷为准，可能与本地文件、弹弹play 或 TMDB 的集数不同（总集篇、分割放送、续季接着编号）。

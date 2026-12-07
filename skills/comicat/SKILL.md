@@ -14,7 +14,7 @@ Windows 用 `python` 代替 `python3`。输出 UTF-8 JSON；出错时 stderr 是
 
 | 命令 | 作用 |
 | --- | --- |
-| `python3 <skill>/comicat.py search 关键词 [--category ID] [--publisher 名字] [--limit 20]` | 按关键词查 RSS，新的在前。空格分隔的词须同时出现，简繁都能匹配（会各返回一条） |
+| `python3 <skill>/comicat.py search 关键词 [--category ID] [--publisher 名字] [--limit 20]` | 按关键词查 RSS，新的在前。空格分隔的词须同时出现，简繁都能匹配（会各返回一条）；关键词里的 `/` 会当作空格 |
 | `python3 <skill>/comicat.py latest [--category ID] [--publisher 名字] [--limit 20]` | 全站最新发布 |
 | `python3 <skill>/comicat.py categories` | 分类 id：1 动画、2 漫画、3 音乐、4 周边、5 其它、6 Raw |
 
@@ -30,7 +30,7 @@ Windows 用 `python` 代替 `python3`。输出 UTF-8 JSON；出错时 stderr 是
 - `torrent_url` RSS 给的种子链接（在第三方 v2.uploadbt.com，脚本不访问它）；`detail_url` 是站点页面地址，网页有确认页，不一定打得开；`topic_id` 恒为 null。
 - `published` ISO 8601；`category`、`category_id`；`publisher` 上传者名；`summary` 是 RSS 描述去掉 HTML 后的前 200 字，可能为空。
 - RSS 没有大小、发布组和做种数：`team`、`team_id`、`size_text`、`size_bytes` 为 null。
-- `inferred`：从标题推测的字幕组、集数或范围、分辨率、编码、字幕标记，只是线索。
+- `inferred`：从标题推测的字幕组、集数或范围（含 `S02E10`、`第10话`）、分辨率（含 `1920x1080` 写法）、编码、字幕标记，只是线索。
 
 顶层：`feed_items`（站点返回的条数）、`total_releases`、`truncated`，`source_url` 是实际读取的 RSS，`warnings` 说明限制。
 

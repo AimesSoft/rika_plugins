@@ -1,7 +1,7 @@
 {
   "id": "mgtv-danmaku",
   "name": "芒果TV 弹幕",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "让梨花把芒果TV（mgtv.com）作品链接或编号解析成各集，并取得某一集的公开弹幕 XML，再导入 NipaPlay。",
   "author": "AimesSoft",
   "category": "danmaku",

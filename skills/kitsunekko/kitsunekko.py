@@ -54,6 +54,13 @@ def fetch(url, limit=MAX_PAGE, timeout=30):
                 raise ValueError(f"Response exceeds {limit // (1024 * 1024)} MiB")
             return body, ctype
         except urllib.error.HTTPError as exc:
+            if exc.code == 429:
+                wait = (exc.headers.get("Retry-After") or "").strip()
+                if wait.isdigit() and int(wait) <= 20 and attempt < 2:
+                    time.sleep(int(wait) + 0.1)  # honour a short Retry-After once or twice
+                    continue
+                raise RuntimeError(f"{SITE} returned HTTP 429 (rate limited; wait before retrying" +
+                                   (f", Retry-After {wait}s" if wait else "") + ")") from None
             raise RuntimeError(f"{SITE} returned HTTP {exc.code}" +
                                (" (blocked by a challenge page?)" if exc.code in (403, 503) else "")) from None
         except OSError as exc:
@@ -202,6 +209,37 @@ def cmd_files(args):
             "total_items": total, "truncated": len(shown) < total, "items": shown}
 
 
+def guess_encoding(body):
+    """Best-effort label for a text subtitle: BOM, strict UTF-8, then common Japanese legacy codecs.
+    Only a hint; the file is saved unchanged."""
+    if body[:3] == b"\xef\xbb\xbf":
+        return "utf-8-sig"
+    if body[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return "utf-16"
+    try:
+        body.decode("utf-8")
+        return "utf-8"
+    except UnicodeDecodeError:
+        pass
+    for name in ("cp932", "euc_jp"):
+        try:
+            body.decode(name)
+            return name
+        except UnicodeDecodeError:
+            continue
+    return None
+
+
+def zip_name(info):
+    """Entry name; zips without the UTF-8 flag store Japanese names in CP932 but Python decodes as CP437."""
+    if info.flag_bits & 0x800:
+        return info.filename
+    try:
+        return info.filename.encode("cp437").decode("cp932")
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return info.filename
+
+
 def cmd_fetch(args):
     p = urllib.parse.urlsplit(args.url)
     if p.scheme != "https" or p.hostname not in HOSTS or not urllib.parse.unquote(p.path).lstrip("/").startswith(ROOT):
@@ -222,7 +260,7 @@ def cmd_fetch(args):
     if kind == "zip":
         try:
             with zipfile.ZipFile(io.BytesIO(body)) as z:
-                entries = [i.filename for i in z.infolist() if not i.is_dir()]
+                entries = [zip_name(i) for i in z.infolist() if not i.is_dir()]
         except zipfile.BadZipFile:
             raise RuntimeError("The file looks like a zip but cannot be read") from None
     with output.open("xb") as stream:  # exclusive: never overwrite
@@ -235,6 +273,7 @@ def cmd_fetch(args):
     elif kind in ("rar", "7z"):
         out["note"] = "Archive saved unchanged; this skill cannot list or extract it with the standard library."
     else:
+        out["encoding_guess"] = guess_encoding(body)
         out["note"] = "Saved unchanged; encoding is not converted. Check it matches the video before importing."
     return out
 

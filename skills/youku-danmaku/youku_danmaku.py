@@ -19,13 +19,10 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-HOSTS = {"acs.youku.com", "openapi.youku.com"}
+HOSTS = {"acs.youku.com"}
 PAGE_HOSTS = {"v.youku.com", "www.youku.com", "youku.com", "m.youku.com", "list.youku.com"}
 USER_AGENT = "NipaPlay-Rika-Skill/1.0 (youku-danmaku; +https://github.com/AimesSoft/rika_plugins)"
 MAX_BYTES = 16 * 1024 * 1024
-OPENAPI = "https://openapi.youku.com/v2"
-# Public application id of Youku's open platform (identifies the app, not a user; no account is used).
-OPENAPI_CLIENT = "53e6cc67237fc59a"
 MTOP = "https://acs.youku.com/h5"
 APP_KEY = "24679788"
 MSG_SALT = "MkmC9SoIw6xCkSKHhJ7b5D2r51kBiREr"
@@ -70,19 +67,46 @@ def _send(opener, request, timeout):
     return body
 
 
-def openapi(path, **params):
-    params["client_id"] = OPENAPI_CLIENT
-    url = f"{OPENAPI}/{path}?" + urllib.parse.urlencode(params)
-    body = _send(_plain_opener, urllib.request.Request(url, headers={"User-Agent": USER_AGENT}), 30)
+def mtop_get(api, body, retry=True):
+    """GET an h5 mtop API on acs.youku.com with the in-memory anonymous token; returns its decoded 'data'."""
+    if not _token():
+        refresh_token()
+    data = json.dumps(body, separators=(",", ":"))
+    t = str(int(time.time() * 1000))
+    sign = hashlib.md5(f"{_token()}&{t}&{APP_KEY}&{data}".encode()).hexdigest()
+    query = urllib.parse.urlencode({"jsv": "2.5.6", "appKey": APP_KEY, "t": t, "sign": sign, "api": api,
+                                    "v": "1.0", "type": "originaljson", "dataType": "json", "data": data})
+    request = urllib.request.Request(f"{MTOP}/{api}/1.0/?{query}",
+                                     headers={"User-Agent": USER_AGENT, "Referer": "https://v.youku.com/"})
     try:
-        data = json.loads(body.decode("utf-8-sig"))
+        outer = json.loads(_send(_mtop_opener, request, 30).decode("utf-8", "replace"))
     except ValueError:
         raise ValueError("Youku did not return JSON (blocked or changed?)") from None
-    if not isinstance(data, dict):
-        raise ValueError("Youku returned an unexpected JSON shape")
-    if isinstance(data.get("e"), dict):
-        raise RuntimeError(f"Youku API error {data['e'].get('code')}: {data['e'].get('desc') or data['e'].get('provider')}")
-    return data
+    ret = " ".join(str(r) for r in (outer.get("ret") or [])) if isinstance(outer, dict) else ""
+    if not ret.startswith("SUCCESS"):
+        if retry and ("TOKEN_EXOIRED" in ret or "TOKEN_EXPIRED" in ret or "TOKEN_EMPTY" in ret):
+            refresh_token()
+            return mtop_get(api, body, retry=False)
+        if "RGV587" in ret or "FAIL_SYS_USER_VALIDATE" in ret:
+            raise RuntimeError(f"Youku asked for a verification challenge ({ret}); not bypassed")
+        raise RuntimeError(f"Youku catalog API refused: {ret or 'no ret'}")
+    return outer.get("data") or {}
+
+
+def detail_page(**params):
+    """The web play page's catalog data (what youku.com loads for its episode list): (extra, root node)."""
+    params = {"biz": "new_detail_web2", "scene": "web_page", "componentVersion": "3", "debug": 0,
+              "userId": 0, "platform": "pc", "nextSession": "", "gray": 0, "source": "pcNoPrev", **params}
+    body = {"ms_codes": "2019030100", "params": json.dumps(params, separators=(",", ":")),
+            "system_info": json.dumps({"os": "iku", "device": "iku", "ver": "9.2.9",
+                                       "appPackageKey": "com.youku.iku", "appPackageId": "pcweb"},
+                                      separators=(",", ":"))}
+    data = mtop_get("mtop.youku.columbus.gateway.new.execute", body)
+    root = (data.get("2019030100") or {}).get("data") if isinstance(data.get("2019030100"), dict) else None
+    if not isinstance(root, dict):
+        raise ValueError("Youku catalog payload changed shape (or the video/show does not exist)")
+    extra = (root.get("data") or {}).get("extra") if isinstance(root.get("data"), dict) else None
+    return (extra if isinstance(extra, dict) else {}), root
 
 
 def _token():
@@ -183,59 +207,82 @@ def _seconds(value):
     return round(number) if number > 0 else None
 
 
-def episode_row(video):
+def episode_row(node, extra_duration=None):
+    data = node.get("data") if isinstance(node.get("data"), dict) else {}
+    action = data.get("action") if isinstance(data.get("action"), dict) else {}
+    vid = action.get("value") if re.fullmatch(VID_RE, str(action.get("value") or "")) else None
     return {
-        "index": " ".join(str(video.get("stage") or video.get("seq") or "").split()) or None,
-        "title": " ".join(str(video.get("title") or "").split()) or None,
-        "vid": video.get("id"),
-        "duration_seconds": _seconds(video.get("duration")),
-        "duration_exact": float(video["duration"]) if str(video.get("duration") or "").replace(".", "", 1).isdigit() else None,
-        "published": (video.get("published") or "").replace(" ", "T") + "+08:00" if video.get("published") else None,
-        "paid": video.get("paid"),
-        "state": video.get("state"),
-        "url": f"https://v.youku.com/v_show/id_{video.get('id')}.html" if video.get("id") else None,
+        "index": " ".join(str(data.get("stage") if data.get("stage") is not None else "").split()) or None,
+        "title": " ".join(str(data.get("title") or "").split()) or None,
+        "vid": vid,
+        "duration_seconds": _seconds(extra_duration),
+        "duration_exact": float(extra_duration) if isinstance(extra_duration, (int, float)) and extra_duration > 0 else None,
+        "published": None,
+        "paid": data.get("paid"),
+        "state": None,
+        "kind": data.get("videoType") or None,
+        "url": f"https://v.youku.com/v_show/id_{vid}.html" if vid else None,
     }
 
 
+def video_info(vid):
+    """(show_id or None, extra) for one video: its own duration and title plus the show it belongs to."""
+    extra, _ = detail_page(videoId=vid)
+    show_id = str(extra.get("showId") or "")
+    return (show_id if re.fullmatch(r"[0-9a-f]{20}", show_id) else None), extra
+
+
 def show_for(kind, value):
-    """(show_id, video_basic or None) for a target."""
-    video = None
+    """(show_id, video extra or None) for a target."""
     if kind == "video":
-        video = openapi("videos/show_basic.json", video_id=value)
-        show_id = str(video.get("show_id") or "")
-        if show_id in ("", "0"):
-            return None, video
-        return show_id, video
+        show_id, extra = video_info(value)
+        return show_id, extra
     return value, None
 
 
 def list_episodes(show_id):
-    rows, total, page = [], None, 1
-    while True:
-        data = openapi("shows/videos.json", show_id=show_id, page=page, count=100)
-        batch = data.get("videos") or []
-        total = int(data.get("total") or 0)
-        rows += [episode_row(v) for v in batch if isinstance(v, dict)]
-        if not batch or len(rows) >= total or page >= 20:
-            return rows, total
-        page += 1
+    """(main episodes, extras, show extra) from the play page's episode list, paged by stage range."""
+    extra, root = detail_page(showId=show_id)
+    holder = next((n for n in (root.get("nodes") or [{}])[0].get("nodes") or [] if n.get("type") == 10013), None)
+    if holder is None:
+        raise ValueError("Youku returned no episode list for this show (not aired, removed or region hidden)")
+    info = holder.get("data") or {}
+    page = info.get("pageSize")
+    page = page if isinstance(page, int) and page > 0 else 35
+    total = extra.get("episodeTotal")
+    total = total if isinstance(total, int) else 0
+    nodes = list(holder.get("nodes") or [])
+    try:
+        session = json.loads(info.get("session") or "{}")
+    except ValueError:
+        session = {}
+    for start in range(page + 1, min(total, 2000) + 1, page):
         time.sleep(PAUSE)
+        next_session = dict(session, itemStartStage=start, itemEndStage=min(start + page - 1, total))
+        _, more = detail_page(showId=show_id, nextSession=json.dumps(next_session, separators=(",", ":")))
+        nodes += [n for n in more.get("nodes") or [] if n.get("type") == 10013]
+    seen, main, extras = set(), [], []
+    for node in nodes:
+        row = episode_row(node)
+        if not row["vid"] or row["vid"] in seen:
+            continue
+        seen.add(row["vid"])
+        (main if row["kind"] in (None, "正片") else extras).append(row)
+    return main, extras, extra
 
 
-def show_summary(show_id):
-    data = openapi("shows/show.json", show_id=show_id)
+def show_summary(show_id, extra):
+    def num(key):
+        return extra[key] if isinstance(extra.get(key), int) else None
+    released = (extra.get("showReleaseTime") or "").replace(" ", "T")
     return {
-        "show_id": data.get("id"), "title": data.get("name"), "subtitle": data.get("subtitle"),
-        "category": data.get("category"), "area": data.get("area"), "genre": data.get("genre"),
-        "episode_count": _int(data.get("episode_count")), "episode_updated": _int(data.get("episode_updated")),
-        "update_notice": data.get("update_notice"), "completed": bool(data.get("completed")) if data.get("completed") is not None else None,
-        "first_aired": data.get("released") or data.get("published"),
-        "url": f"https://v.youku.com/video?s={data.get('id')}",
+        "show_id": show_id, "title": extra.get("showName"), "subtitle": extra.get("showSubtitle"),
+        "category": extra.get("showCategory"), "episode_count": num("episodeTotal"),
+        "episode_updated": num("episodeLast"),
+        "completed": extra.get("completed") if isinstance(extra.get("completed"), bool) else None,
+        "first_aired": released + "+08:00" if released else None,
+        "url": f"https://v.youku.com/video?s={show_id}",
     }
-
-
-def _int(value):
-    return int(value) if str(value or "").isdigit() else None
 
 
 # ---------------------------------------------------------------- commands
@@ -245,32 +292,36 @@ def cmd_episodes(args):
     show_id, video = show_for(kind, value)
     out = {"source": "youku", "notice": NOTICE, "platform": "youku", "query": {"kind": kind, "id": value}}
     if show_id is None:
-        rows = [episode_row({**video, "stage": "1"})]
+        rows = [episode_row({"data": {"stage": 1, "title": video.get("videoTitle"),
+                                      "action": {"value": value}, "paid": video.get("paid")}},
+                            video.get("duration"))]
+        extras = []
         out["show"] = None
         out["warnings"] = ["This video is not part of a show; listed on its own"]
-        total = 1
     else:
-        out["show"] = show_summary(show_id)
-        time.sleep(PAUSE)
-        rows, total = list_episodes(show_id)
-        warnings = []
+        rows, extras, show_extra = list_episodes(show_id)
+        out["show"] = show_summary(show_id, show_extra)
+        warnings = ["Youku's catalog gives no per-episode duration; only the requested video (if any) has one"]
         if not rows:
             warnings.append("Youku listed no episodes (not aired yet, removed, or hidden from this network)")
         if video is not None:
-            requested = next((r for r in rows if r["vid"] == value), None)
+            requested = next((r for r in rows + extras if r["vid"] == value), None)
             if requested is None:
-                warnings.append("The video is not in the show's main episode list (extra, trailer or special)")
-                requested = episode_row({**video, "stage": None})
+                warnings.append("The video is not in the show's episode list")
+                requested = episode_row({"data": {"stage": None, "title": video.get("videoTitle"),
+                                                  "action": {"value": value}, "paid": video.get("paid")}})
+            requested = dict(requested, duration_seconds=_seconds(video.get("duration")))
+            requested.pop("duration_exact", None)
             out["requested_episode"] = requested
-        if warnings:
-            out["warnings"] = warnings
+        out["warnings"] = warnings
+    total = len(rows)
     rows = [dict(r) for r in rows]
     for r in rows:
         r["platformVideoId"] = r["vid"]
         r.pop("duration_exact", None)
     returned = rows[args.offset:args.offset + args.limit] if args.limit else rows[args.offset:]
-    out.update({"total_episodes": total, "offset": args.offset, "returned": len(returned),
-                "truncated": args.offset + len(returned) < len(rows), "episodes": returned})
+    out.update({"total_episodes": total, "total_extras": len(extras), "offset": args.offset,
+                "returned": len(returned), "truncated": args.offset + len(returned) < total, "episodes": returned})
     return out
 
 
@@ -293,7 +344,9 @@ def to_comment(row):
         props = {}
     mode = {1: 5, 2: 4}.get(props.get("pos"), 1)
     color = props.get("color")
-    color = color if isinstance(color, int) and 0 <= color <= 0xFFFFFF else 16777215
+    if isinstance(color, str) and color.strip().isdigit():
+        color = int(color)
+    color = color if isinstance(color, int) and not isinstance(color, bool) and 0 <= color <= 0xFFFFFF else 16777215
     try:
         stamp = int(datetime.datetime.strptime(row.get("createtime") or "", "%Y-%m-%d %H:%M:%S")
                     .replace(tzinfo=CHINA).timestamp())
@@ -325,29 +378,31 @@ def cmd_fetch(args):
         if not args.episode:
             raise ValueError("A show id/link needs --episode INDEX (see 'episodes'), or give an episode's vid or link")
         show_id = value
+    elif args.episode:
+        show_id, _ = show_for(kind, value)
+        if show_id is None:
+            raise ValueError("This video is not part of a show, so --episode does not apply")
     else:
-        if args.episode:
-            show_id, _ = show_for(kind, value)
-            if show_id is None:
-                raise ValueError("This video is not part of a show, so --episode does not apply")
-        else:
-            show_id = None
+        show_id = None
     if args.episode:
-        title = show_summary(show_id)["title"]
-        time.sleep(PAUSE)
-        rows, _ = list_episodes(show_id)
-        episode = next((r for r in rows if r["index"] == args.episode.strip()), None)
+        rows, extras, show_extra = list_episodes(show_id)
+        show_title = show_extra.get("showName")
+        wanted = args.episode.strip()
+        episode = next((r for r in rows + extras if r["index"] == wanted), None)
         if episode is None:
             raise ValueError(f"No episode with index {args.episode!r}; indexes: {[r['index'] for r in rows][:40]}")
-        vid, show_title = episode["vid"], title
+        vid = episode["vid"]
     else:
         vid = value
+    time.sleep(PAUSE)
+    _, own = video_info(vid)  # this video's own duration, which plans the danmaku minutes
     if episode is None:
-        basic = openapi("videos/show_basic.json", video_id=vid)
-        episode = episode_row({**basic, "stage": None})
-        episode["vid"] = vid
-    duration = episode.get("duration_exact")
-    if not duration:
+        episode = episode_row({"data": {"stage": None, "title": own.get("videoTitle"),
+                                        "action": {"value": vid}, "paid": own.get("paid")}})
+        show_title = own.get("showName")
+    duration = own.get("duration") if isinstance(own.get("duration"), (int, float)) else None
+    episode["duration_seconds"] = _seconds(duration)
+    if not duration or duration <= 0:
         raise RuntimeError("Youku gave no duration for this episode, so the danmaku minutes cannot be planned")
     segments = math.ceil(duration / 60)
     if segments > 360:
@@ -397,7 +452,7 @@ def cmd_fetch(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
-    a = sub.add_parser("episodes", help="List a show's episodes with vid and duration")
+    a = sub.add_parser("episodes", help="List a show's episodes with their vid")
     a.add_argument("target", help="A v.youku.com link, a show link, a vid (starts with X) or a 20-hex show id")
     a.add_argument("--limit", type=int, default=60, help="Maximum returned episodes; 0 returns all (default 60)")
     a.add_argument("--offset", type=int, default=0, help="Skip this many episodes first (for long series)")

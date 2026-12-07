@@ -1,7 +1,7 @@
 {
   "id": "anime-id-map",
   "name": "跨来源 ID 对照",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "让梨花用 AniList、MAL、AniDB、TMDB、TVDB 等任一 ID 查社区映射表里的其他 ID，以及 AniDB 到 TVDB 的季与集偏移原始记录。",
   "author": "AimesSoft",
   "category": "tool",

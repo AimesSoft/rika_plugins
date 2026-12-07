@@ -87,12 +87,17 @@ def hints(title):
     """Conservative hints only; decisions keep the original title."""
     group = re.match(r"^[\[【]([^\]】]+)[\]】]", title)
     episode = re.search(r"(?:\s-\s*|\[)(\d{1,3}(?:[-~]\d{1,3})?(?:v\d)?)(?=\s|\])", title, re.I)
+    if not episode:  # Aoashi S02E10 / 第10话 / 第10集 style
+        episode = re.search(r"\bS\d{1,2}E(\d{1,3})\b|第\s*(\d{1,3})\s*[话話集]", title, re.I)
     resolutions = re.findall(r"(?<!\d)(?:720p|1080[pi]|2160p|4K)(?!\w)", title, re.I)
+    # Some posts give the frame size instead of 1080p, e.g. 1920x1080
+    for width, height in re.findall(r"(?<!\d)(1280|1920|3840)\s*[x×]\s*(720|1080|2160)(?!\d)", title, re.I):
+        resolutions.append(height + "p")
     codecs = re.findall(r"\b(?:HEVC|AVC|[xh][ .]?26[45]|AV1)\b", title, re.I)
     subs = re.findall(r"\b(?:CHS|CHT|GB|BIG5)\b|简[繁体日]?|繁[简体日]?|簡[繁體日]?|繁體|内封|內封|内嵌|內嵌|外挂|外掛|双语|雙語",
                       title, re.I)
     return {"group": group[1] if group else None,
-            "episode_or_range": episode[1] if episode else None,
+            "episode_or_range": next((g for g in episode.groups() if g), None) if episode else None,
             "resolution": list(dict.fromkeys(s.upper() for s in resolutions)),
             "codec": list(dict.fromkeys(s.upper() for s in codecs)),
             "subtitle_markers": list(dict.fromkeys(subs))}
@@ -173,6 +178,7 @@ def parse_rss(body):
 
 def feed_url(keyword):
     if keyword:
+        keyword = " ".join(keyword.replace("/", " ").split())  # a "/" in the path makes the site answer 404
         return BASE + "/rss-" + urllib.parse.quote(keyword, safe="") + ".xml"
     return BASE + "/rss.xml"
 

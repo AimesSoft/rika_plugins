@@ -233,11 +233,17 @@ def cmd_subject(args):
             break
         time.sleep(0.5)
     shown = eps[:args.limit] if args.limit else eps
+    info = {}
+    for item in s.get("infobox") or []:
+        if isinstance(item, dict) and isinstance(item.get("value"), (str, list)):
+            info.setdefault(item.get("key"), item["value"])
+    broadcast = {"start": info.get("放送开始"), "weekday": info.get("放送星期"), "stations": info.get("播放电视台")}
     return {"source": "bangumi", "source_url": url, "notice": NOTICE,
             "bangumi": {"id": s.get("id"), "url": f"https://bgm.tv/subject/{s.get('id')}", "name": s.get("name"),
                         "name_cn": s.get("name_cn") or None, "date": s.get("date"), "platform": s.get("platform"),
                         "eps": s.get("eps"), "total_episodes": s.get("total_episodes"), "episodes_listed_total": ep_total,
-                        "episodes_truncated": len(shown) < len(eps), "episodes": shown}}
+                        "broadcast_infobox": broadcast if any(broadcast.values()) else None,
+                        "episodes_truncated": len(shown) < max(len(eps), ep_total or 0), "episodes": shown}}
 
 
 def main(argv=None):

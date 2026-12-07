@@ -18,7 +18,10 @@
 - [Anime-Lists/anime-lists](https://github.com/Anime-Lists/anime-lists)：`anime-list.xml`（约 1.7 MB，AniDB↔TVDB，含季与集偏移）
 
 两份都从 `raw.githubusercontent.com` 读取；缓存在梨花指定的文件夹或系统临时目录，默认 24 小时后更新。
-不登录、不读取任何账号或 Cookie。
+不登录、不读取任何账号或 Cookie。过期后用 ETag 核对，没变就不重新下载；刷新失败时退回旧缓存并如实标注。
+
+- 参考了 [Anime-Lists/anime-lists](https://github.com/Anime-Lists/anime-lists) 的 README（`anime-list.xml` 与 `anime-list-full.xml` 的差别、`tvdbid` 的特殊取值、`mapping` 写法），仓库页面没有标明许可证，只参考格式说明，没有复制代码。
+- [Fribb/anime-lists](https://github.com/Fribb/anime-lists) 没有标明许可证，只读取它发布的数据，没有复制代码。
 
 ## 限制
 
@@ -27,6 +30,11 @@
 - 首次使用要下载约 9 MB。
 
 ## 更新日志
+
+### 1.1.0
+
+- 缓存过期后用 ETag 核对，没变化不重新下载；刷新失败时退回旧缓存并标注 `stale`；缓存文件损坏时自动重新下载一次。
+- 新增 `--tmdb-type tv|movie`，区分编号相同的剧集与电影。
 
 ### 1.0.0
 

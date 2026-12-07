@@ -33,7 +33,7 @@ Windows 用 `python` 代替 `python3`。输出 UTF-8 JSON；出错时 stderr 是
 `bangumi_id`、`url`、`name`、`name_cn`、`air_date`（该条目首播日期，不是本周这一集）、`score`、`votes`、`rank`、`watching`。
 放送表只给星期，没有几点播，星期按中国时间。
 
-`bangumi-subject`：`id`、`name`、`name_cn`、`date`、`platform`、`eps`、`total_episodes`、`episodes[]`（`sort`、`ep`、`airdate`、`name`、`name_cn`、`duration`）。
+`bangumi-subject`：`id`、`name`、`name_cn`、`date`、`platform`、`eps`、`total_episodes`、`episodes_listed_total`、`broadcast_infobox`（条目页写的放送开始、放送星期、电视台原文，没有则为 null）、`episodes[]`（`sort`、`ep`、`airdate`、`name`、`name_cn`、`duration`）。
 
 ## 限制
 

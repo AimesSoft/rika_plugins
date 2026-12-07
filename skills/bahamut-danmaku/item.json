@@ -1,7 +1,7 @@
 {
   "id": "bahamut-danmaku",
   "name": "巴哈姆特动画疯弹幕",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "让梨花把巴哈姆特动画疯的链接或编号解析成各集，并取得某一集的公开弹幕，转成 B 站格式 XML 后导入 NipaPlay。",
   "author": "AimesSoft",
   "category": "danmaku",

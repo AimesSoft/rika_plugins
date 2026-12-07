@@ -20,6 +20,9 @@
 
 都是公开接口，不登录、不使用 Cookie。
 
+参考过 [TehNut/AniSchedule](https://github.com/TehNut/AniSchedule)（MIT）的 AniList 查询写法，只参考接口思路，没有复制代码；
+Bangumi 接口说明参考官方文档 <https://bangumi.github.io/api/>。
+
 ## 限制
 
 - 数据由社区维护，可能有误或延迟；AniList 的老番、长篇可能缺前几集的排期。
@@ -28,6 +31,10 @@
 - 有频率限制，被限流时会如实报错。
 
 ## 更新日志
+
+### 1.1.0
+
+- `bangumi-subject` 增加 `broadcast_infobox`（条目页的放送开始、放送星期、电视台），并修正集数列表被截断时的 `episodes_truncated` 判断。
 
 ### 1.0.0
 

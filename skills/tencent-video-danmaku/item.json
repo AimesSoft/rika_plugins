@@ -1,7 +1,7 @@
 {
   "id": "tencent-video-danmaku",
   "name": "腾讯视频弹幕",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "让梨花把腾讯视频链接或编号解析成各集，取某一集的公开弹幕并转成 B 站格式 XML，再导入 NipaPlay。",
   "author": "AimesSoft",
   "category": "danmaku",

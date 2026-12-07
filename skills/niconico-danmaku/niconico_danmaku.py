@@ -41,6 +41,7 @@ COLORS = {
 }
 REASONS = {
     "DOMESTIC_VIDEO": "this video can only be watched from Japan; this network is outside it",
+    "HIGH_RISK_COUNTRY_VIDEO": "niconico does not serve this video to this country",
     "HIDDEN_VIDEO": "the video is hidden",
     "DELETED_VIDEO": "the video was deleted",
     "PPV_VIDEO": "the video needs a purchase",

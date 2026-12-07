@@ -36,12 +36,13 @@ Windows 用 `python` 代替 `python3`。输出 UTF-8 JSON；出错时 stderr 是
 
 `fetch`：`path`（写好的文件绝对路径）、`format`（`bilibili_xml`）、`platform`（`mgtv`）、`platformVideoId`（vid）、
 `cid`、`comments`（条数）、`segments`（读取的分钟段数）、`segments_failed`（失败的段及原因，空数组才算读全）、
-`bytes`、`work`、`episode`、`xml_note`；有失败段或 0 条时有 `warning`。
+`capped_minutes`（触到每分钟上限、只是抽样的分钟序号）、`site_reported_count`（芒果TV 自己给的总数，如 `999+`；没有则为 null）、
+`bytes`、`work`、`episode`、`xml_note`；有失败段、触顶或 0 条时有 `warning`。
 
 ## 限制
 
-- 弹幕按分钟分段读取（每段一次请求，段间停顿）。实测繁忙的分钟每段最多约 350 条，所以热门老番的 XML 是抽样而不是全量；
-  新番弹幕池本来就小，0 到几条都是常见的，如实报告即可，不代表出错。
+- 弹幕按分钟分段读取（每段一次请求，段间停顿）。实测繁忙的分钟每段最多约 355 条（`capped_minutes` 会列出）；芒果TV 自己的静态 CDN 分段给出的是同一批，没有更全的公开来源，所以热门老番的 XML 是抽样而不是全量；
+  新番弹幕池本来就小，0 到几条都是常见的（已核对：`rdbarrage`、`cdn/opbarrage` 与 CDN 分段返回同样的条目，`getctlbarrage` 对这些新番也不给 `barrage_count`），如实报告即可，不代表出错。
 - 芒果TV 的条目只有时间和文字：XML 里统一写成白色、滚动、25 号字，原有的颜色、顶部或底部样式无从得知。
 - 有失败段时 `segments_failed` 非空，XML 不完整；全部失败时报错且不写文件。
 - 会员集、受地区限制的作品也许能读到弹幕，也许读不到；以 `fetch` 结果为准，脚本不绕过任何限制。

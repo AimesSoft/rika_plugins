@@ -1,7 +1,7 @@
 {
   "id": "kitsunekko",
   "name": "Kitsunekko 日文字幕",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "让梨花在 Kitsunekko（kitsunekko.net）的日文字幕目录里找番剧的日语字幕，列出文件并把选中的一个存成新文件。",
   "author": "AimesSoft",
   "category": "tool",

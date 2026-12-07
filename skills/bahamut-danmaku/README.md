@@ -16,6 +16,12 @@ NipaPlay 自带弹弹play 弹幕；这个技能用在你想看动画疯的繁体
 - 作品与各集：`https://ani.gamer.com.tw/animeVideo.php?sn=<sn>` 页面里的集数列表和时长
 - 弹幕：`https://ani.gamer.com.tw/ajax/danmuGet.php`（表单参数 `sn`）
 
+参考过的开源项目（只参考接口与字段含义，没有复制代码）：
+
+- [Yooootsuba/ani-gamer-danmu](https://github.com/Yooootsuba/ani-gamer-danmu)（MIT）：`danmuGet.php` 的请求方式。
+- [Tony15246/uosc_danmaku](https://github.com/Tony15246/uosc_danmaku)（MIT）：字段与转换思路。
+- [miyouzi/aniGamerPlus](https://github.com/miyouzi/aniGamerPlus)（GPL-3.0，仅参考接口思路）：`position` 的含义。
+
 都是公开页面和接口，不登录、不使用 Cookie，不绕过地区限制。
 
 ## 限制
@@ -26,6 +32,11 @@ NipaPlay 自带弹弹play 弹幕；这个技能用在你想看动画疯的繁体
 - 已有的同名文件不会被覆盖。
 
 ## 更新日志
+
+### 1.1.0
+
+- 弹幕字号：站点的小、普通、大分别写成 18、25、36（之前一律 25）；重复的弹幕编号只保留一条。
+- 对照开源实现核对了位置编号（1 顶部、2 底部）与请求方式，没有其他改动。
 
 ### 1.0.0
 

@@ -18,6 +18,11 @@ NipaPlay 自带弹弹play 弹幕；这个技能用在你想要 niconico 评论�
 
 都是公开接口，不登录、不使用 Cookie，不绕过会员、付费或地区限制。
 
+参考过的开源实现（只参考接口与参数思路，没有复制代码，脚本为自行重写）：
+
+- [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) 的 `niconico.py`（Unlicense）：匿名 `v3_guest` 的 `comment.nvComment` 取得 server、threadKey、params，再 POST `/v1/threads`；`DOMESTIC_VIDEO`、`HIGH_RISK_COUNTRY_VIDEO` 视为地区限制。
+- [tiansh/ass-danmaku](https://github.com/tiansh/ass-danmaku)（`niconico.js`，MPL-2.0，仅参考评论命令含义）。
+
 ## 限制
 
 - 公开评论只是接口给出的一部分，不是全部历史评论；老视频只拿到很小一部分。
@@ -26,6 +31,11 @@ NipaPlay 自带弹弹play 弹幕；这个技能用在你想要 niconico 评论�
 - 已有的同名文件不会被覆盖。
 
 ## 更新日志
+
+### 1.1.0
+
+- 对照 yt-dlp 复核评论接口：请求参数与它一致。实测评论接口不接受 `additionals.when`（返回 INVALID_TOKEN），`res_from` 被忽略，所以匿名接口取不到更多评论，仍如实标明只是一部分。
+- 官方动画 so 号在日本以外返回 `DOMESTIC_VIDEO`，参考项目也没有合规做法，保持如实报错；补上 `HIGH_RISK_COUNTRY_VIDEO` 的提示。
 
 ### 1.0.0
 
