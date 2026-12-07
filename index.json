@@ -95,6 +95,69 @@
       ]
     },
     {
+      "id": "acfun-danmaku",
+      "kind": "skill",
+      "name": "AcFun 弹幕",
+      "version": "1.0.0",
+      "description": "让梨花把 AcFun（A 站）番剧或视频链接解析成各集，并取某一集的公开弹幕转成 B 站格式 XML，再导入 NipaPlay。",
+      "author": "AimesSoft",
+      "category": "danmaku",
+      "notices": [
+        "梨花会联网访问 AcFun 的公开页面和弹幕接口（www.acfun.cn），不登录，不读取你的任何 Cookie 或浏览器数据。弹幕接口需要 AcFun 发给每个访客的匿名 _did Cookie，脚本只在本次运行的内存里使用，不写入磁盘。公开接口给出的弹幕可能少于站点显示的总数，不保证是全部历史弹幕。部分作品在你所在的地区可能看不到。自动读取这些接口可能不符合 AcFun 的使用条款，请自行判断。"
+      ],
+      "readme": {
+        "url": "skills/acfun-danmaku/README.md",
+        "sha256": "c2c4c3e011603c2a207ed1bf663d673024be79739c1325f17134c081e20fadbe",
+        "bytes": 1774
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/acfun-danmaku/SKILL.md",
+          "sha256": "cbe7ca84c80614355479477abe9f5bd8c4a97de61f00471ba39e57550f3130b2",
+          "bytes": 4571
+        },
+        {
+          "path": "acfun_danmaku.py",
+          "url": "skills/acfun-danmaku/acfun_danmaku.py",
+          "sha256": "20cc414883f726e71481f5369cb667882c6dcf426c947bcb7e8e3e9a91b9d2a7",
+          "bytes": 17036
+        }
+      ]
+    },
+    {
+      "id": "bahamut-danmaku",
+      "kind": "skill",
+      "name": "巴哈姆特动画疯弹幕",
+      "version": "1.0.0",
+      "description": "让梨花把巴哈姆特动画疯的链接或编号解析成各集，并取得某一集的公开弹幕，转成 B 站格式 XML 后导入 NipaPlay。",
+      "author": "AimesSoft",
+      "category": "danmaku",
+      "notices": [
+        "梨花会联网访问巴哈姆特动画疯（ani.gamer.com.tw）的公开页面和弹幕接口，不登录、不使用也不读取任何 Cookie。动画疯的视频播放常限制地区；作者在香港出口的网络上实测，目录页和弹幕接口都能读取，其他地区不保证，被限制时会如实报错。",
+        "弹幕接口一次给出该集当前的弹幕池，没有发送时间，用户名只保存为哈希，文字保持繁体原文；不一定是全部历史弹幕。自动读取可能不符合巴哈姆特的服务条款，请自行评估。"
+      ],
+      "readme": {
+        "url": "skills/bahamut-danmaku/README.md",
+        "sha256": "fe9bddb2f9a09b21a56bec95d31744855d32588cb3f3ae504d46da35afecff6a",
+        "bytes": 1513
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/bahamut-danmaku/SKILL.md",
+          "sha256": "2fd639a7c7a0c403801e6a7eef32e2a5ca237678785d100dc449db100b18840e",
+          "bytes": 4089
+        },
+        {
+          "path": "bahamut_danmaku.py",
+          "url": "skills/bahamut-danmaku/bahamut_danmaku.py",
+          "sha256": "4bfe8fcd9170bf5ed05a7f91555cc2964e7abb8c417204dde1201d1dbdd21554",
+          "bytes": 13524
+        }
+      ]
+    },
+    {
       "id": "bilibili-bangumi-danmaku",
       "kind": "skill",
       "name": "B 站番剧弹幕",
@@ -184,6 +247,37 @@
           "url": "skills/mgtv-danmaku/mgtv_danmaku.py",
           "sha256": "eeb64d11fe5e987e2fe0033d1f6234896fe98d5867137465e2014f40e5f20ee4",
           "bytes": 15561
+        }
+      ]
+    },
+    {
+      "id": "niconico-danmaku",
+      "kind": "skill",
+      "name": "niconico 弹幕",
+      "version": "1.0.0",
+      "description": "让梨花把 niconico 的视频或系列解析成各集，并取得某一个视频的公开评论，转成弹幕 XML 导入 NipaPlay。",
+      "author": "AimesSoft",
+      "category": "danmaku",
+      "notices": [
+        "梨花会联网访问 niconico 的公开接口（www.nicovideo.jp、nvapi.nicovideo.jp、public.nvcomment.nicovideo.jp），不登录、不使用你的 Cookie。官方动画（so 开头）多数只允许日本地区观看，在日本以外的网络上接口会拒绝，脚本如实报错、不绕过；需要登录、付费或会员的视频同样会报错。公开评论只是接口给出的一部分（热门老视频只占很小比例），不是全部历史评论。自动读取可能不符合 niconico 的使用条款，请自行评估。"
+      ],
+      "readme": {
+        "url": "skills/niconico-danmaku/README.md",
+        "sha256": "78b8b154e389d853624dbf989083878c8adb00c6b7f9cbd3a2d295ae7c915cc8",
+        "bytes": 1457
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/niconico-danmaku/SKILL.md",
+          "sha256": "046927c0714a5778c16ff2342f0f49b824457779e314a593cce7e9ce1155f691",
+          "bytes": 4226
+        },
+        {
+          "path": "niconico_danmaku.py",
+          "url": "skills/niconico-danmaku/niconico_danmaku.py",
+          "sha256": "eadadd09710f2a1d9332c20cf135b533bb0393d244d4f0d53a3602812b44e3e7",
+          "bytes": 18283
         }
       ]
     },

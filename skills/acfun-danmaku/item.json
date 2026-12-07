@@ -1,0 +1,11 @@
+{
+  "id": "acfun-danmaku",
+  "name": "AcFun 弹幕",
+  "version": "1.0.0",
+  "description": "让梨花把 AcFun（A 站）番剧或视频链接解析成各集，并取某一集的公开弹幕转成 B 站格式 XML，再导入 NipaPlay。",
+  "author": "AimesSoft",
+  "category": "danmaku",
+  "notices": [
+    "梨花会联网访问 AcFun 的公开页面和弹幕接口（www.acfun.cn），不登录，不读取你的任何 Cookie 或浏览器数据。弹幕接口需要 AcFun 发给每个访客的匿名 _did Cookie，脚本只在本次运行的内存里使用，不写入磁盘。公开接口给出的弹幕可能少于站点显示的总数，不保证是全部历史弹幕。部分作品在你所在的地区可能看不到。自动读取这些接口可能不符合 AcFun 的使用条款，请自行判断。"
+  ]
+}
