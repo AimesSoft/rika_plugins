@@ -1,0 +1,11 @@
+{
+  "id": "iqiyi-danmaku",
+  "name": "爱奇艺弹幕",
+  "version": "1.0.0",
+  "description": "让梨花把爱奇艺（iqiyi.com）作品链接或编号解析成各集，并取得某一集的公开弹幕，转成 B 站格式 XML 再导入 NipaPlay。",
+  "author": "AimesSoft",
+  "category": "danmaku",
+  "notices": [
+    "梨花会联网访问爱奇艺的公开接口（pcw-api.iqiyi.com、search.video.iqiyi.com、cmts.iqiyi.com，以及读取 m.iqiyi.com 页面里的编号），不登录、不使用任何 Cookie。部分作品在你所在的地区可能看不到；不支持国际站 iq.com。弹幕只是爱奇艺现在提供的公开部分（时间精确到秒），没有弹幕或未开放的集会如实报告而不是当作成功。这类抓取可能违反爱奇艺的服务条款，请自行评估。"
+  ]
+}

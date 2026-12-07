@@ -1,0 +1,11 @@
+{
+  "id": "tencent-video-danmaku",
+  "name": "腾讯视频弹幕",
+  "version": "1.0.0",
+  "description": "让梨花把腾讯视频链接或编号解析成各集，取某一集的公开弹幕并转成 B 站格式 XML，再导入 NipaPlay。",
+  "author": "AimesSoft",
+  "category": "danmaku",
+  "notices": [
+    "梨花会联网访问腾讯视频的公开接口（pbaccess.video.qq.com、dm.video.qq.com），不登录、不读取也不使用任何 Cookie。部分作品在你所在的地区可能看不到；公开弹幕只是服务端按时间分段给出的当前弹幕池，不保证包含全部历史弹幕，会员集的弹幕池同样可读但不保证完整。自动化读取可能不符合腾讯视频的服务条款，请自行评估。"
+  ]
+}
