@@ -374,6 +374,68 @@
           "bytes": 19973
         }
       ]
+    },
+    {
+      "id": "anime-airing-schedule",
+      "kind": "skill",
+      "name": "放送日程",
+      "version": "1.0.0",
+      "description": "让梨花查番剧放送日程：AniList 的每集播出时间与下一集，以及 Bangumi 的本周放送表，两个来源分开列出。",
+      "author": "AimesSoft",
+      "category": "tool",
+      "notices": [
+        "梨花会联网访问 graphql.anilist.co（AniList 公开 GraphQL）和 api.bgm.tv（Bangumi 公开 API），不登录、不使用 Cookie。数据由社区维护，可能有误或延迟；两个来源的集数和时间可能不一致，技能只分别列出，不合并成结论。AniList 有请求频率限制，被限流时会如实报错。自动访问可能不符合这些站点的使用条款，请自行评估。"
+      ],
+      "readme": {
+        "url": "skills/anime-airing-schedule/README.md",
+        "sha256": "4f014c40551d4d615d6e2320d32389796a63b7fd61161bcb027e128d46698657",
+        "bytes": 1517
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/anime-airing-schedule/SKILL.md",
+          "sha256": "f045fc6c70c2e59858c832668c41ef418882686c02db0b595b73e52d0386c1bd",
+          "bytes": 4062
+        },
+        {
+          "path": "anime_airing_schedule.py",
+          "url": "skills/anime-airing-schedule/anime_airing_schedule.py",
+          "sha256": "97742e179cbfe607ca9209ec378102c458cb800d8fa802fcf9d85215bd994d94",
+          "bytes": 14866
+        }
+      ]
+    },
+    {
+      "id": "anime-id-map",
+      "kind": "skill",
+      "name": "跨来源 ID 对照",
+      "version": "1.0.0",
+      "description": "让梨花用 AniList、MAL、AniDB、TMDB、TVDB 等任一 ID 查社区映射表里的其他 ID，以及 AniDB 到 TVDB 的季与集偏移原始记录。",
+      "author": "AimesSoft",
+      "category": "tool",
+      "notices": [
+        "梨花会联网访问 raw.githubusercontent.com，下载两份社区维护的映射表（Fribb/anime-lists 的 JSON 约 7.5 MB，Anime-Lists/anime-lists 的 XML 约 1.7 MB），缓存在她指定的文件夹或系统临时目录里，默认 24 小时后再更新。数据由社区维护，可能缺漏或有误；它们只是外部事实，对应关系和季、集偏移是否适用于你的文件由梨花自己判断。"
+      ],
+      "readme": {
+        "url": "skills/anime-id-map/README.md",
+        "sha256": "c831ea88e236d09c08a99ea64877feaa4ad07ad86ee9b2d3928d95cacc770a78",
+        "bytes": 1533
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/anime-id-map/SKILL.md",
+          "sha256": "7893df1800421241a6b67ecfbcb35fd72be637bb3bb3eae95b66b782be4d1255",
+          "bytes": 4028
+        },
+        {
+          "path": "anime_id_map.py",
+          "url": "skills/anime-id-map/anime_id_map.py",
+          "sha256": "12695624571d4ba0102e89bca08944697bb2d88eb111b243df85c59283498dde",
+          "bytes": 13607
+        }
+      ]
     }
   ]
 }

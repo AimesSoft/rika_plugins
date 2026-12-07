@@ -1,0 +1,11 @@
+{
+  "id": "anime-airing-schedule",
+  "name": "放送日程",
+  "version": "1.0.0",
+  "description": "让梨花查番剧放送日程：AniList 的每集播出时间与下一集，以及 Bangumi 的本周放送表，两个来源分开列出。",
+  "author": "AimesSoft",
+  "category": "tool",
+  "notices": [
+    "梨花会联网访问 graphql.anilist.co（AniList 公开 GraphQL）和 api.bgm.tv（Bangumi 公开 API），不登录、不使用 Cookie。数据由社区维护，可能有误或延迟；两个来源的集数和时间可能不一致，技能只分别列出，不合并成结论。AniList 有请求频率限制，被限流时会如实报错。自动访问可能不符合这些站点的使用条款，请自行评估。"
+  ]
+}
