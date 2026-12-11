@@ -1,0 +1,11 @@
+{
+  "id": "kisssub",
+  "name": "愛戀動漫",
+  "version": "1.0.0",
+  "description": "让梨花在愛戀動漫（kisssub.org）的公开 RSS 和列表页里找番剧资源，给出磁力、大小、发布者、分类和发布时间。",
+  "author": "AimesSoft",
+  "category": "bt",
+  "notices": [
+    "梨花会联网访问 www.kisssub.org 的公开 RSS 和列表、详情页，不登录、不保存或使用 Cookie。站点在 Cloudflare 后面，遇到验证页时脚本会如实报错而不是绕过；站点没有做种数，磁力只含 info hash，种子链接指向第三方 v2.uploadbt.com，技能本身不访问它。资源由第三方发布，技能只列出候选；下不下载由你决定，请遵守当地法律与版权，自动读取站点也可能不符合其使用条款。"
+  ]
+}

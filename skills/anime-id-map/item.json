@@ -1,0 +1,11 @@
+{
+  "id": "anime-id-map",
+  "name": "跨来源 ID 对照",
+  "version": "1.1.0",
+  "description": "让梨花用 AniList、MAL、AniDB、TMDB、TVDB 等任一 ID 查社区映射表里的其他 ID，以及 AniDB 到 TVDB 的季与集偏移原始记录。",
+  "author": "AimesSoft",
+  "category": "tool",
+  "notices": [
+    "梨花会联网访问 raw.githubusercontent.com，下载两份社区维护的映射表（Fribb/anime-lists 的 JSON 约 7.5 MB，Anime-Lists/anime-lists 的 XML 约 1.7 MB），缓存在她指定的文件夹或系统临时目录里，默认 24 小时后再更新。数据由社区维护，可能缺漏或有误；它们只是外部事实，对应关系和季、集偏移是否适用于你的文件由梨花自己判断。"
+  ]
+}

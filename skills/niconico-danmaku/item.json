@@ -1,0 +1,11 @@
+{
+  "id": "niconico-danmaku",
+  "name": "niconico 弹幕",
+  "version": "1.1.0",
+  "description": "让梨花把 niconico 的视频或系列解析成各集，并取得某一个视频的公开评论，转成弹幕 XML 导入 NipaPlay。",
+  "author": "AimesSoft",
+  "category": "danmaku",
+  "notices": [
+    "梨花会联网访问 niconico 的公开接口（www.nicovideo.jp、nvapi.nicovideo.jp、public.nvcomment.nicovideo.jp），不登录、不使用你的 Cookie。官方动画（so 开头）多数只允许日本地区观看，在日本以外的网络上接口会拒绝，脚本如实报错、不绕过；需要登录、付费或会员的视频同样会报错。公开评论只是接口给出的一部分（热门老视频只占很小比例），不是全部历史评论。自动读取可能不符合 niconico 的使用条款，请自行评估。"
+  ]
+}

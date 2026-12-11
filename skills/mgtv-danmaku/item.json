@@ -1,0 +1,11 @@
+{
+  "id": "mgtv-danmaku",
+  "name": "芒果TV 弹幕",
+  "version": "1.1.0",
+  "description": "让梨花把芒果TV（mgtv.com）作品链接或编号解析成各集，并取得某一集的公开弹幕 XML，再导入 NipaPlay。",
+  "author": "AimesSoft",
+  "category": "danmaku",
+  "notices": [
+    "梨花会联网访问芒果TV 的公开接口（pcweb.api.mgtv.com、galaxy.bz.mgtv.com），不登录、不使用 Cookie。公开弹幕按分钟分段读取，繁忙的分钟只返回其中一部分，新番的弹幕池也可能很小，数据不一定完整。部分作品在你所在的地区可能看不到。自动读取弹幕接口可能不符合芒果TV 的使用条款，请自行判断。"
+  ]
+}

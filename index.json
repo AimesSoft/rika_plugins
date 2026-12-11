@@ -2,6 +2,37 @@
   "version": 1,
   "items": [
     {
+      "id": "acgnx",
+      "kind": "skill",
+      "name": "末日動漫",
+      "version": "1.0.0",
+      "description": "让梨花在末日動漫（share.acgnx.se）的公开 RSS 里找番剧资源，给出磁力链接、大小、发布者、分类和时间。",
+      "author": "AimesSoft",
+      "category": "bt",
+      "notices": [
+        "梨花会联网访问 share.acgnx.se 的公开 RSS。站点网页由 Cloudflare 把守，技能不会也不能通过它，所以只能用 RSS：每次最多 50 条、不能翻页，没有 .torrent 链接、做种数和单条详情。部分网络可能需要代理才能访问。资源由第三方发布，技能只列出候选；下不下载由你决定，请遵守当地法律与版权，自动读取站点也可能不符合其使用条款。"
+      ],
+      "readme": {
+        "url": "skills/acgnx/README.md",
+        "sha256": "d7292cd3bd4bc7a87325bcf66cbcabe16e5d9456724c08bd90b5b774360893cf",
+        "bytes": 1259
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/acgnx/SKILL.md",
+          "sha256": "b72294d1e3fb1ab02820355830653f34071b52dd96f3069df90cda380a1b0f63",
+          "bytes": 3053
+        },
+        {
+          "path": "acgnx.py",
+          "url": "skills/acgnx/acgnx.py",
+          "sha256": "b32760f5966279a99506f8e3a97d3d1fae3b27b8d24e9a82f38dfa6a377e40f2",
+          "bytes": 10582
+        }
+      ]
+    },
+    {
       "id": "acgrip",
       "kind": "skill",
       "name": "ACG.RIP",
@@ -64,6 +95,37 @@
       ]
     },
     {
+      "id": "comicat",
+      "kind": "skill",
+      "name": "漫貓",
+      "version": "1.1.0",
+      "description": "让梨花在漫貓（comicat.org）的公开 RSS 里找番剧资源，给出磁力、种子链接、发布者、分类和发布时间。",
+      "author": "AimesSoft",
+      "category": "bt",
+      "notices": [
+        "梨花会联网访问 www.comicat.org 的公开 RSS。站点网页有“我不是机器人”确认页，技能不会去通过它，所以只能用 RSS：每次最多约 50 条、不能翻页，没有大小、做种数和单条详情。种子链接指向第三方 v2.uploadbt.com，技能本身不访问它。资源由第三方发布，技能只列出候选；下不下载由你决定，请遵守当地法律与版权，自动读取站点也可能不符合其使用条款。"
+      ],
+      "readme": {
+        "url": "skills/comicat/README.md",
+        "sha256": "88c7c02642357a4da80760acc38e293e8080d9e17cd59f617c24305ed8ac70de",
+        "bytes": 2214
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/comicat/SKILL.md",
+          "sha256": "192486a3e0b4ff2c6e8ad5ca083c4dd6e7c89a6a6597d806b172eb511eff86ac",
+          "bytes": 3281
+        },
+        {
+          "path": "comicat.py",
+          "url": "skills/comicat/comicat.py",
+          "sha256": "b3ba2b6402589eee42b679d80d42f720a9ba864c0484ad8efb38b755ddfa474a",
+          "bytes": 11841
+        }
+      ]
+    },
+    {
       "id": "dmhy",
       "kind": "skill",
       "name": "動漫花園",
@@ -95,6 +157,132 @@
       ]
     },
     {
+      "id": "kisssub",
+      "kind": "skill",
+      "name": "愛戀動漫",
+      "version": "1.0.0",
+      "description": "让梨花在愛戀動漫（kisssub.org）的公开 RSS 和列表页里找番剧资源，给出磁力、大小、发布者、分类和发布时间。",
+      "author": "AimesSoft",
+      "category": "bt",
+      "notices": [
+        "梨花会联网访问 www.kisssub.org 的公开 RSS 和列表、详情页，不登录、不保存或使用 Cookie。站点在 Cloudflare 后面，遇到验证页时脚本会如实报错而不是绕过；站点没有做种数，磁力只含 info hash，种子链接指向第三方 v2.uploadbt.com，技能本身不访问它。资源由第三方发布，技能只列出候选；下不下载由你决定，请遵守当地法律与版权，自动读取站点也可能不符合其使用条款。"
+      ],
+      "readme": {
+        "url": "skills/kisssub/README.md",
+        "sha256": "74eaeb7960e7e84bf6661cd78d73feeeb9b7c94e90eb902b445d3e1e4bc0e17b",
+        "bytes": 1619
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/kisssub/SKILL.md",
+          "sha256": "31c85e4a04f8a19da367815b742203af4a2a66b1a4d55a0735e2c405f6b3362f",
+          "bytes": 4033
+        },
+        {
+          "path": "kisssub.py",
+          "url": "skills/kisssub/kisssub.py",
+          "sha256": "e73b68ed5d840811e46e2f80bfa600df90a7312de854d2a6e4956c95d4a49b5f",
+          "bytes": 18274
+        }
+      ]
+    },
+    {
+      "id": "tokyotosho",
+      "kind": "skill",
+      "name": "Tokyo Toshokan",
+      "version": "1.0.0",
+      "description": "让梨花在 Tokyo Toshokan（tokyotosho.info）的公开 RSS 里找番剧等 BT 资源，给出磁力、种子链接、发布者和时间。",
+      "author": "AimesSoft",
+      "category": "bt",
+      "notices": [
+        "梨花会联网访问 www.tokyotosho.info 的公开 RSS。站点的网页搜索和详情页有 Cloudflare 验证，技能不会去通过它，所以只用 RSS：每次最多约 150 条、不能翻页，没有做种数；没有关键词时会混有成人类别，需要时用分类筛选。种子链接指向 nyaa.si 等第三方站点，技能本身不访问它们。",
+        "资源由第三方发布，技能只列出候选；下不下载由你决定，请遵守当地法律与版权。自动读取站点可能不符合其使用条款，请自行评估。"
+      ],
+      "readme": {
+        "url": "skills/tokyotosho/README.md",
+        "sha256": "c0de657dc7a1a927b34a5cfd14e9baf1521a93f708c0cf52c72f7b481024ea9a",
+        "bytes": 1390
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/tokyotosho/SKILL.md",
+          "sha256": "7f9139091a7047c81b62cf2ec5e6ced134846d878e02b23af26d709f7e3d34d9",
+          "bytes": 3276
+        },
+        {
+          "path": "tokyotosho.py",
+          "url": "skills/tokyotosho/tokyotosho.py",
+          "sha256": "ffeb8eff90d0369ba5841ea7ffcf745e606f10aa7a9ec6e5cece8e971bea9a70",
+          "bytes": 11022
+        }
+      ]
+    },
+    {
+      "id": "acfun-danmaku",
+      "kind": "skill",
+      "name": "AcFun 弹幕",
+      "version": "1.0.0",
+      "description": "让梨花把 AcFun（A 站）番剧或视频链接解析成各集，并取某一集的公开弹幕转成 B 站格式 XML，再导入 NipaPlay。",
+      "author": "AimesSoft",
+      "category": "danmaku",
+      "notices": [
+        "梨花会联网访问 AcFun 的公开页面和弹幕接口（www.acfun.cn），不登录，不读取你的任何 Cookie 或浏览器数据。弹幕接口需要 AcFun 发给每个访客的匿名 _did Cookie，脚本只在本次运行的内存里使用，不写入磁盘。公开接口给出的弹幕可能少于站点显示的总数，不保证是全部历史弹幕。部分作品在你所在的地区可能看不到。自动读取这些接口可能不符合 AcFun 的使用条款，请自行判断。"
+      ],
+      "readme": {
+        "url": "skills/acfun-danmaku/README.md",
+        "sha256": "64713695bb793c97cd2bbdea7b3bdcbb7b54b71d1f69614bec2f86aa3b350977",
+        "bytes": 2838
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/acfun-danmaku/SKILL.md",
+          "sha256": "cbe7ca84c80614355479477abe9f5bd8c4a97de61f00471ba39e57550f3130b2",
+          "bytes": 4571
+        },
+        {
+          "path": "acfun_danmaku.py",
+          "url": "skills/acfun-danmaku/acfun_danmaku.py",
+          "sha256": "20cc414883f726e71481f5369cb667882c6dcf426c947bcb7e8e3e9a91b9d2a7",
+          "bytes": 17036
+        }
+      ]
+    },
+    {
+      "id": "bahamut-danmaku",
+      "kind": "skill",
+      "name": "巴哈姆特动画疯弹幕",
+      "version": "1.1.0",
+      "description": "让梨花把巴哈姆特动画疯的链接或编号解析成各集，并取得某一集的公开弹幕，转成 B 站格式 XML 后导入 NipaPlay。",
+      "author": "AimesSoft",
+      "category": "danmaku",
+      "notices": [
+        "梨花会联网访问巴哈姆特动画疯（ani.gamer.com.tw）的公开页面和弹幕接口，不登录、不使用也不读取任何 Cookie。动画疯的视频播放常限制地区；作者在香港出口的网络上实测，目录页和弹幕接口都能读取，其他地区不保证，被限制时会如实报错。",
+        "弹幕接口一次给出该集当前的弹幕池，没有发送时间，用户名只保存为哈希，文字保持繁体原文；不一定是全部历史弹幕。自动读取可能不符合巴哈姆特的服务条款，请自行评估。"
+      ],
+      "readme": {
+        "url": "skills/bahamut-danmaku/README.md",
+        "sha256": "3f1231b9899c584190c720d1bf9e05b02243dd888445cc982d03712d16220464",
+        "bytes": 2209
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/bahamut-danmaku/SKILL.md",
+          "sha256": "0dd3bf99babccf3ca92d3cd6e610db801d6b2879a91904583894b08e8c876c30",
+          "bytes": 4147
+        },
+        {
+          "path": "bahamut_danmaku.py",
+          "url": "skills/bahamut-danmaku/bahamut_danmaku.py",
+          "sha256": "7a9ef9fe448b92a4cad8c3cd3eb60ac4b49a2be85f60b5e8c39b9bace39aa236",
+          "bytes": 13857
+        }
+      ]
+    },
+    {
       "id": "bilibili-bangumi-danmaku",
       "kind": "skill",
       "name": "B 站番剧弹幕",
@@ -122,6 +310,255 @@
           "url": "skills/bilibili-bangumi-danmaku/bilibili_bangumi.py",
           "sha256": "9205ed3d3750eaec691d7d15de51e29ede3eeb33fc3bea75082831f5391c7544",
           "bytes": 17810
+        }
+      ]
+    },
+    {
+      "id": "iqiyi-danmaku",
+      "kind": "skill",
+      "name": "爱奇艺弹幕",
+      "version": "1.1.0",
+      "description": "让梨花把爱奇艺（iqiyi.com）作品链接或编号解析成各集，并取得某一集的公开弹幕，转成 B 站格式 XML 再导入 NipaPlay。",
+      "author": "AimesSoft",
+      "category": "danmaku",
+      "notices": [
+        "梨花会联网访问爱奇艺的公开接口（pcw-api.iqiyi.com、search.video.iqiyi.com、cmts.iqiyi.com，以及把 a_/v_ 链接的编号换成 tvid 用的 pcw-api.iq.com 解码接口，不读取任何网页），不登录、不使用任何 Cookie。部分作品在你所在的地区可能看不到；不支持国际站 iq.com。弹幕只是爱奇艺现在提供的公开部分（时间精确到秒），没有弹幕或未开放的集会如实报告而不是当作成功。这类抓取可能违反爱奇艺的服务条款，请自行评估。"
+      ],
+      "readme": {
+        "url": "skills/iqiyi-danmaku/README.md",
+        "sha256": "abf04f5c19124355e68d04b568f0a775f8c7fe007a45319abe980dea06dcd3b8",
+        "bytes": 2499
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/iqiyi-danmaku/SKILL.md",
+          "sha256": "869b6682e3413a7fc229a9ff6b344f257e15f75414aad03633c2cbfdfd2e7ff2",
+          "bytes": 4273
+        },
+        {
+          "path": "iqiyi_danmaku.py",
+          "url": "skills/iqiyi-danmaku/iqiyi_danmaku.py",
+          "sha256": "7bd40e33d1d9e5054c811f10cd848335ed0c0f643cb830ea2a2a19a6dc0f30be",
+          "bytes": 20578
+        }
+      ]
+    },
+    {
+      "id": "mgtv-danmaku",
+      "kind": "skill",
+      "name": "芒果TV 弹幕",
+      "version": "1.1.0",
+      "description": "让梨花把芒果TV（mgtv.com）作品链接或编号解析成各集，并取得某一集的公开弹幕 XML，再导入 NipaPlay。",
+      "author": "AimesSoft",
+      "category": "danmaku",
+      "notices": [
+        "梨花会联网访问芒果TV 的公开接口（pcweb.api.mgtv.com、galaxy.bz.mgtv.com），不登录、不使用 Cookie。公开弹幕按分钟分段读取，繁忙的分钟只返回其中一部分，新番的弹幕池也可能很小，数据不一定完整。部分作品在你所在的地区可能看不到。自动读取弹幕接口可能不符合芒果TV 的使用条款，请自行判断。"
+      ],
+      "readme": {
+        "url": "skills/mgtv-danmaku/README.md",
+        "sha256": "24eccf809fd0fb067874229a982bb6f94245f9c39c4ae82b2b32c13287f66cc0",
+        "bytes": 2713
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/mgtv-danmaku/SKILL.md",
+          "sha256": "3b2ff0905182de4f52b3051e3b835845c4403e25da200eab8fc83e22bc71cdc0",
+          "bytes": 4328
+        },
+        {
+          "path": "mgtv_danmaku.py",
+          "url": "skills/mgtv-danmaku/mgtv_danmaku.py",
+          "sha256": "9d405243e127bb13852ea085ad7bdc761c5deea0c81918add254e90c12a0abd6",
+          "bytes": 16719
+        }
+      ]
+    },
+    {
+      "id": "niconico-danmaku",
+      "kind": "skill",
+      "name": "niconico 弹幕",
+      "version": "1.1.0",
+      "description": "让梨花把 niconico 的视频或系列解析成各集，并取得某一个视频的公开评论，转成弹幕 XML 导入 NipaPlay。",
+      "author": "AimesSoft",
+      "category": "danmaku",
+      "notices": [
+        "梨花会联网访问 niconico 的公开接口（www.nicovideo.jp、nvapi.nicovideo.jp、public.nvcomment.nicovideo.jp），不登录、不使用你的 Cookie。官方动画（so 开头）多数只允许日本地区观看，在日本以外的网络上接口会拒绝，脚本如实报错、不绕过；需要登录、付费或会员的视频同样会报错。公开评论只是接口给出的一部分（热门老视频只占很小比例），不是全部历史评论。自动读取可能不符合 niconico 的使用条款，请自行评估。"
+      ],
+      "readme": {
+        "url": "skills/niconico-danmaku/README.md",
+        "sha256": "9ecde21102e4ecad31034476b0281d404c1be3618118202d786360bdc4aa9200",
+        "bytes": 2365
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/niconico-danmaku/SKILL.md",
+          "sha256": "046927c0714a5778c16ff2342f0f49b824457779e314a593cce7e9ce1155f691",
+          "bytes": 4226
+        },
+        {
+          "path": "niconico_danmaku.py",
+          "url": "skills/niconico-danmaku/niconico_danmaku.py",
+          "sha256": "9994a96511541bdfcfbb43bd9488af358f87fea9019b4ff91f63a1e8afc5a594",
+          "bytes": 18368
+        }
+      ]
+    },
+    {
+      "id": "tencent-video-danmaku",
+      "kind": "skill",
+      "name": "腾讯视频弹幕",
+      "version": "1.1.0",
+      "description": "让梨花把腾讯视频链接或编号解析成各集，取某一集的公开弹幕并转成 B 站格式 XML，再导入 NipaPlay。",
+      "author": "AimesSoft",
+      "category": "danmaku",
+      "notices": [
+        "梨花会联网访问腾讯视频的公开接口（pbaccess.video.qq.com、dm.video.qq.com），不登录、不读取也不使用任何 Cookie。部分作品在你所在的地区可能看不到；公开弹幕只是服务端按时间分段给出的当前弹幕池，不保证包含全部历史弹幕，会员集的弹幕池同样可读但不保证完整。自动化读取可能不符合腾讯视频的服务条款，请自行评估。"
+      ],
+      "readme": {
+        "url": "skills/tencent-video-danmaku/README.md",
+        "sha256": "0bc8ac9928b8e6e8ff94038ef0f01a3ac63563f56c8add39ca10bf040985ec1a",
+        "bytes": 2429
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/tencent-video-danmaku/SKILL.md",
+          "sha256": "016f99329632b50da1741b03b91bc185c9fca2d666be186ef5255e082dab056a",
+          "bytes": 4386
+        },
+        {
+          "path": "tencent_video_danmaku.py",
+          "url": "skills/tencent-video-danmaku/tencent_video_danmaku.py",
+          "sha256": "fe8f49c02388765b1e19956793328ad4c62e3dd37c1e76d4b205827d4986ea25",
+          "bytes": 19474
+        }
+      ]
+    },
+    {
+      "id": "youku-danmaku",
+      "kind": "skill",
+      "name": "优酷弹幕",
+      "version": "1.1.0",
+      "description": "让梨花把优酷链接或编号解析成各集，并取得某一集的公开弹幕，转成 B 站格式 XML 后导入 NipaPlay。",
+      "author": "AimesSoft",
+      "category": "danmaku",
+      "notices": [
+        "梨花会联网访问优酷的 acs.youku.com（作品与分集目录、弹幕，都是网页播放器自己用的接口）。不登录、不读取你的任何 Cookie 或浏览器数据；弹幕接口需要的匿名令牌 Cookie 由优酷发给每个访客，只保存在脚本进程的内存里，不写入磁盘。优酷网页有验证码，脚本不抓网页，也不绕过验证。",
+        "弹幕按分钟分段获取，优酷每分钟只给一部分（热门时段是抽样），不是完整历史；个别分段失败时会如实列出，默认不写不完整的文件。部分作品在你所在的地区可能看不到；会员集的弹幕是否可读以实际结果为准。这类自动访问可能违反优酷的服务条款，请自行斟酌。"
+      ],
+      "readme": {
+        "url": "skills/youku-danmaku/README.md",
+        "sha256": "f58920a2211d4a77d50d79667a974facdd9fe299ac1e786452de5a744a768cda",
+        "bytes": 2884
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/youku-danmaku/SKILL.md",
+          "sha256": "152492bcb239267db0bf0821f9652247b250fd136cb0b5aae8ec7f2475f99a8c",
+          "bytes": 4604
+        },
+        {
+          "path": "youku_danmaku.py",
+          "url": "skills/youku-danmaku/youku_danmaku.py",
+          "sha256": "24813f7fdb112c88243083709502958a123541a6b6c4953753af52175e00437b",
+          "bytes": 23947
+        }
+      ]
+    },
+    {
+      "id": "anime-airing-schedule",
+      "kind": "skill",
+      "name": "放送日程",
+      "version": "1.1.0",
+      "description": "让梨花查番剧放送日程：AniList 的每集播出时间与下一集，以及 Bangumi 的本周放送表，两个来源分开列出。",
+      "author": "AimesSoft",
+      "category": "tool",
+      "notices": [
+        "梨花会联网访问 graphql.anilist.co（AniList 公开 GraphQL）和 api.bgm.tv（Bangumi 公开 API），不登录、不使用 Cookie。数据由社区维护，可能有误或延迟；两个来源的集数和时间可能不一致，技能只分别列出，不合并成结论。AniList 有请求频率限制，被限流时会如实报错。自动访问可能不符合这些站点的使用条款，请自行评估。"
+      ],
+      "readme": {
+        "url": "skills/anime-airing-schedule/README.md",
+        "sha256": "55ffa53f9f5e59067d94a2a072abeb340cf559614e44bbac99ab2071fb836726",
+        "bytes": 1930
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/anime-airing-schedule/SKILL.md",
+          "sha256": "095c9617aea52a5a0cd496f578b853f80c367815b1860c19daf13a5e490f0a1b",
+          "bytes": 4196
+        },
+        {
+          "path": "anime_airing_schedule.py",
+          "url": "skills/anime-airing-schedule/anime_airing_schedule.py",
+          "sha256": "126673e8cc0c04cee00e68626fb3c40fa0a3eeaaa802607e922f1ec444f3606f",
+          "bytes": 15305
+        }
+      ]
+    },
+    {
+      "id": "anime-id-map",
+      "kind": "skill",
+      "name": "跨来源 ID 对照",
+      "version": "1.1.0",
+      "description": "让梨花用 AniList、MAL、AniDB、TMDB、TVDB 等任一 ID 查社区映射表里的其他 ID，以及 AniDB 到 TVDB 的季与集偏移原始记录。",
+      "author": "AimesSoft",
+      "category": "tool",
+      "notices": [
+        "梨花会联网访问 raw.githubusercontent.com，下载两份社区维护的映射表（Fribb/anime-lists 的 JSON 约 7.5 MB，Anime-Lists/anime-lists 的 XML 约 1.7 MB），缓存在她指定的文件夹或系统临时目录里，默认 24 小时后再更新。数据由社区维护，可能缺漏或有误；它们只是外部事实，对应关系和季、集偏移是否适用于你的文件由梨花自己判断。"
+      ],
+      "readme": {
+        "url": "skills/anime-id-map/README.md",
+        "sha256": "8a5e5ea3ebe467e26ff94d4c2851a1a3fd49c7ad59acdd98db39ea7b27a1abdb",
+        "bytes": 2300
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/anime-id-map/SKILL.md",
+          "sha256": "20589dcb3bbdc61f8d13b58fbcbd456894b298add061372d9fba8154e369668a",
+          "bytes": 4380
+        },
+        {
+          "path": "anime_id_map.py",
+          "url": "skills/anime-id-map/anime_id_map.py",
+          "sha256": "3990a0bf5962e7da512310dfe7ad988eaffcd97d5ae6f779c5ed979c77cb834f",
+          "bytes": 16307
+        }
+      ]
+    },
+    {
+      "id": "kitsunekko",
+      "kind": "skill",
+      "name": "Kitsunekko 日文字幕",
+      "version": "1.1.0",
+      "description": "让梨花在 Kitsunekko（kitsunekko.net）的日文字幕目录里找番剧的日语字幕，列出文件并把选中的一个存成新文件。",
+      "author": "AimesSoft",
+      "category": "tool",
+      "notices": [
+        "梨花会联网访问 kitsunekko.net 的公开目录页面和文件，不登录、不使用 Cookie。字幕由第三方上传，作品目录多用罗马字或英文名，收录不全，时间轴和版本不一定与你的视频对应，也可能涉及版权，自动读取可能不符合站点条款，请自行评估。该站的连接偶尔会被中途断开，脚本会自动重试。"
+      ],
+      "readme": {
+        "url": "skills/kitsunekko/README.md",
+        "sha256": "957c3d42a0a21f96d6977afc7ed2a2451245eedba2fc264dd51792e44d505955",
+        "bytes": 2861
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "skills/kitsunekko/SKILL.md",
+          "sha256": "368f99a4072613e0a1c006838df7cf27978cff098cbafbcdba172798ac0a3942",
+          "bytes": 3974
+        },
+        {
+          "path": "kitsunekko.py",
+          "url": "skills/kitsunekko/kitsunekko.py",
+          "sha256": "c134897b21b48c133e6cbe8495d622c511c71be185df2826db78426111070712",
+          "bytes": 14369
         }
       ]
     }
